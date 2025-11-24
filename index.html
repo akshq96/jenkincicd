@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wanderleaf — Explore Beautiful Places</title>
+  <meta name="description" content="Wanderleaf - curated travel ideas, guides and beautiful destinations." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent: #1e90ff;
+      --accent-2: #6dd6a6;
+      --bg: #f7fafc;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --radius: 12px;
+      --max-w: 1100px;
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; color:#0b1220;background:linear-gradient(180deg,#f6fbff 0%, #f7f9fb 100%)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block;border-radius:10px}
+
+    /* layout container */
+    .container{max-width:var(--max-w);margin:0 auto;padding:0 20px}
+
+    /* header / nav */
+    header.site-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.8);backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(16,24,40,0.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px}
+    .brand-name{font-weight:700}
+    nav ul{display:flex;gap:18px;align-items:center;margin:0;padding:0;list-style:none}
+    nav a{padding:8px 10px;border-radius:8px;font-weight:600;color:var(--muted)}
+    nav a:hover{color:var(--accent)}
+    .cta{background:var(--accent);color:white;padding:9px 14px;border-radius:10px;font-weight:700}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;padding:56px 0}
+    .hero-inner{display:flex;flex-direction:column;gap:26px;align-items:flex-start}
+    .eyebrow{display:inline-block;background:rgba(30,144,255,0.08);color:var(--accent);padding:8px 10px;border-radius:999px;font-weight:700;font-size:13px}
+    h1{font-size:clamp(28px,5vw,44px);margin:6px 0 8px 0;line-height:1.05}
+    .lead{color:var(--muted);max-width:650px;margin:0 0 14px 0}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:12px 16px;border-radius:10px;font-weight:700}
+    .btn-ghost{border:1px solid rgba(13,27,62,0.06);padding:10px 14px;border-radius:10px;font-weight:600;color:var(--muted)}
+    .features{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+    .feature{background:rgba(0,0,0,0.04);padding:8px 12px;border-radius:999px;font-weight:600;font-size:13px;color:var(--muted)}
+
+    /* media card */
+    .hero-media{align-self:stretch;width:100%}
+    .media-card{border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(16,24,40,0.08);background:var(--card);padding:6px}
+    .media-caption{margin-top:8px;font-weight:700}
+
+    /* sections */
+    section{padding:36px 0}
+    h2{margin:0 0 8px 0;font-size:22px}
+    .sub{color:var(--muted);margin-bottom:18px}
+
+    /* grid of cards */
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .card{background:var(--card);border-radius:14px;padding:14px;box-shadow:0 8px 22px rgba(16,24,40,0.04);display:flex;flex-direction:column;gap:12px}
+    .card h3{margin:0;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .card-link{margin-top:auto;color:var(--accent);font-weight:700}
+
+    /* about */
+    .about-grid{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+    .subscribe{display:flex;gap:8px;margin-top:12px}
+    .subscribe input{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(13,27,62,0.06);outline:none}
+    .subscribe button{padding:10px 14px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:700}
+
+    /* footer */
+    footer.site-footer{border-top:1px solid rgba(13,27,62,0.04);padding:24px 0;background:transparent}
+    .footer-grid{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+    footer p{margin:6px 0;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:1000px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .about-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      .nav{padding:10px 0}
+      nav ul{display:none}
+      .hero{padding:36px 0}
+      .grid{grid-template-columns:1fr}
+      .hero-inner{align-items:stretch}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container nav">
+      <div class="brand" aria-hidden="false">
+        <div class="logo">WL</div>
+        <div>
+          <div class="brand-name">Wanderleaf</div>
+          <div style="font-size:12px;color:var(--muted)">Travel · Explore · Remember</div>
+        </div>
+      </div>
+
+      <nav role="navigation" aria-label="Main navigation">
+        <ul>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#tours">Tours</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a class="cta" href="#book">Book Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" aria-label="Featured">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <span class="eyebrow">Top Picks 2025</span>
+          <h1>Discover beautiful places — curated travel guides & local tips</h1>
+          <p class="lead">Find your next getaway with hand-picked destinations, suggested itineraries, and easy booking. Adventure or relax — we’ve got options.</p>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="#destinations">Explore Destinations</a>
+            <a class="btn-ghost" href="#tours">View Tours</a>
+          </div>
+
+          <div class="features" aria-hidden="true">
+            <div class="feature">Verified guides</div>
+            <div class="feature">Flexible booking</div>
+            <div class="feature">Local experiences</div>
+          </div>
+        </div>
+
+        <div class="hero-media" aria-hidden="true">
+          <div class="media-card">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop" alt="Tropical beach with palm trees and turquoise water">
+            <div class="media-caption">Tropical escapes & coastal bliss</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTINATIONS -->
+    <section id="destinations" class="destinations" aria-labelledby="destTitle">
+      <div class="container">
+        <h2 id="destTitle">Popular Destinations</h2>
+        <p class="sub">Hand-picked places loved by travelers</p>
+
+        <div class="grid" role="list">
+          <article class="card" role="listitem">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop" alt="Snowy alpine mountain range">
+            <h3>Alpine Peaks</h3>
+            <p>Hike scenic trails and drink in panoramic mountain views.</p>
+            <a class="card-link" href="#tours">See tours →</a>
+          </article>
+
+          <article class="card" role="listitem">
+            <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=1200&auto=format&fit=crop" alt="Historic city street with old buildings">
+            <h3>Historic Cities</h3>
+            <p>Architecture, cafés, and deep-rooted local culture.</p>
+            <a class="card-link" href="#tours">See tours →</a>
+          </article>
+
+          <article class="card" role="listitem">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="Sunny beach and blue sea">
+            <h3>Coastal Getaways</h3>
+            <p>Golden sands, sunsets, and water activities for all ages.</p>
+            <a class="card-link" href="#tours">See tours →</a>
+          </article>
+
+          <article class="card" role="listitem">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop" alt="Dense forest path">
+            <h3>Wild Nature</h3>
+            <p>Wildlife safaris and immersive forest trails for explorers.</p>
+            <a class="card-link" href="#tours">See tours →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / SUBSCRIBE -->
+    <section id="about" class="about" aria-labelledby="aboutTitle">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <h2 id="aboutTitle">About Wanderleaf</h2>
+            <p>We curate local experiences and make it easy to book trusted guides and small-group tours. Low-impact travel and real local connections are at our core.</p>
+            <ul>
+              <li>Verified local guides</li>
+              <li>Low-impact, sustainable trips</li>
+              <li>24/7 traveler support</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Subscribe for deals</h3>
+            <form class="subscribe" id="subscribe" onsubmit="event.preventDefault(); alert('Thanks — you\\'re subscribed!');">
+              <input type="email" placeholder="Your email" required aria-label="Email for subscription">
+              <button type="submit">Subscribe</button>
+            </form>
+            <p style="font-size:13px;color:var(--muted);margin-top:8px">No spam — just travel deals and inspiration.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOURS (placeholder) -->
+    <section id="tours">
+      <div class="container">
+        <h2>Featured Tours</h2>
+        <p class="sub">Small groups • Local guides • Curated routes</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+          <div class="card">
+            <h3>Sunset Coastal Walk</h3>
+            <p class="sub">3 hours • Easy • Local snacks included</p>
+            <a class="card-link" href="#book">Book now →</a>
+          </div>
+          <div class="card">
+            <h3>Mountain Sunrise Trek</h3>
+            <p class="sub">Full day • Moderate • Packed lunch</p>
+            <a class="card-link" href="#book">Book now →</a>
+          </div>
+          <div class="card">
+            <h3>City Culture & Food</h3>
+            <p class="sub">Half day • Walking tour • Tastings</p>
+            <a class="card-link" href="#book">Book now →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOK anchor (dummy) -->
+    <section id="book">
+      <div class="container">
+        <h2>Ready to travel?</h2>
+        <p class="sub">Contact us to build a custom trip or book any of the featured tours.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
+          <a class="btn-primary" href="mailto:hello@wanderleaf.example">Contact Us</a>
+          <a class="btn-ghost" href="#destinations">Explore More</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div>
+        <strong>Wanderleaf</strong>
+        <p>Explore. Book. Remember.</p>
+      </div>
+      <div style="color:var(--muted)">© <span id="year"></span> Wanderleaf · Built with ♥</div>
+    </div>
+  </footer>
+
+  <script>
+    // small niceties
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
